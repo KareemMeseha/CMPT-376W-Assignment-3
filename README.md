@@ -1,27 +1,78 @@
-# LogLens - find all your log problems fast
+# LogLens
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a local command-line Python script that counts records in CSV log files. This guide is for undergraduate computing students and new technical interns who understand basic CSV files and have some experience using a terminal. No previous experience with LogLens is required. LogLens reads your CSV without modifying it and processes the data locally without uploading it. It does not repair logs or diagnose system failures.
 
-## Requirements and things
+## Requirements
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+- Python 3.10 or newer.
+- No third-party packages or pip installation are required (LogLens uses only the Python standard library).
 
-## Get started
+## Get Started
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+Follow the [Setup instructions](docs/INSTALL.md) to download the project files and verify your setup.
 
-## Using the program
+## Sample Run
 
-Run the following command after you have found the correct folder:
+Run these commands from the repository root, where `loglens.py` is located. The examples use `python`. If your computer uses `python3` or `py` instead, replace `python` with that.
 
-`loglens --input mylog.csv --severity error`
+To count records with the `ERROR` log level in the included sample file:
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+```bash
+python loglens.py --file data/sample_logs.csv --level ERROR
+```
 
-## Input format
+Expected output:
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+```text
+Records matching ERROR: 2
+```
 
-## Questions
+The `--level` argument is optional. To count all records, remove it:
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+```bash
+python loglens.py --file data/sample_logs.csv
+```
+
+Expected output:
+
+```text
+Records matching ALL: 6
+```
+
+## Input Format
+
+Your CSV file must contain these exact column headers:
+
+- `timestamp`
+- `level`
+- `message`
+
+Accepted log levels are `INFO`, `WARN`, and `ERROR` (uppercase).
+
+See the included [sample CSV file](data/sample_logs.csv) for an example.
+
+## Use Your Own File
+
+From the repository root, run the following command, replacing `mylog.csv` with the path to your CSV file:
+
+```bash
+python loglens.py --file mylog.csv
+```
+
+The `--file` argument is required. To count only records at a particular log level, add `--level` followed by `INFO`, `WARN`, or `ERROR`:
+
+```bash
+python loglens.py --file mylog.csv --level ERROR
+```
+
+To view the available command line options:
+
+```bash
+python loglens.py --help
+```
+
+## Get Help
+
+For setup guidance, see the [Setup and usage instructions](docs/INSTALL.md).
+
+If you need to open a GitHub issue, describe the problem, the steps you followed, and any error messages you received. Review these details for any sensitive information before posting. Do not post any private log data publicly. If an example is needed, provide a sanitized, minimal example instead of your entire original CSV.
